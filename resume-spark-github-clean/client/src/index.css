@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #eef1f3;
+  --foreground: #16191c;
+  --card: #ffffff;
+  --card-foreground: #16191c;
+  --popover: #ffffff;
+  --popover-foreground: #16191c;
+  --primary: #171a1d;
+  --primary-foreground: #ffffff;
+  --secondary: #e7ebed;
+  --secondary-foreground: #16191c;
+  --muted: #e7ebed;
+  --muted-foreground: #6f7a80;
+  --accent: #d9ecf6;
+  --accent-foreground: #304b56;
+  --destructive: #b75569;
+  --border: #d7dddf;
+  --input: #d7dddf;
+  --ring: #a9cddb;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+  --font-sans: 'DM Sans', sans-serif;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: 'DM Sans', sans-serif; }
+button, a { transition: transform .16s cubic-bezier(.23,1,.32,1), color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+button:active { transform: scale(.97); }
+h1, h2, h3, .brand-mark { font-family: 'Space Grotesk', sans-serif; }
+
+.shape { pointer-events: none; position: absolute; z-index: 0; filter: blur(.2px); }
+.shape-blue { top: 170px; right: -120px; width: 310px; height: 310px; border-radius: 42% 58% 62% 38%; background: #d9ecf6; opacity: .8; transform: rotate(22deg); }
+.shape-pink { top: 610px; left: -150px; width: 260px; height: 260px; border-radius: 58% 42% 40% 60%; background: #f7d9e0; opacity: .78; transform: rotate(-18deg); }
+.brand-mark { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: #171a1d; color: #fff; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: #7d888e; font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.eyebrow span { display: inline-block; width: 25px; height: 2px; border-radius: 999px; background: #aacbd8; }
+.eyebrow em, h1 em { color: #729aaa; font-style: normal; }
+.paper-card { border: 1px solid rgba(215,221,223,.75); border-radius: 27px; background: rgba(255,255,255,.78); box-shadow: 0 28px 70px rgba(66,77,84,.11); backdrop-filter: blur(12px); }
+.score-ring { display: grid; width: 108px; height: 108px; place-items: center; border-radius: 50%; background: conic-gradient(#aacfdc var(--score), rgba(255,255,255,.15) 0); }
+.score-ring__inner { display: flex; width: 86px; height: 86px; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #171a1d; }
+.score-ring__inner strong { font-family: 'Space Grotesk', sans-serif; font-size: 31px; line-height: 1; letter-spacing: -.06em; }
+.score-ring__inner span { margin-top: 4px; color: #aab7bc; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.step-num { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #171a1d; color: white; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .paper-card { animation: float-in .7s cubic-bezier(.23,1,.32,1) both; } }
+@keyframes float-in { from { opacity: 0; transform: translateY(10px) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(2deg); } }
